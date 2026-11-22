@@ -14,7 +14,7 @@ PRODUCTS = [
                 "Zinseszins, Kredit, Dreisatz, Bruch, Durchschnitt, Stundenlohn, Strom- und Fahrtkosten, Aufschlag und Marge – "
                 "jeweils mit durchgerechnetem Beispiel und den typischen Fehlern. Zum Ausdrucken für Schule, Lehre und Alltag.",
         "format": "PDF · A4 · zum Ausdrucken",
-        "price": "",          # Vorschlag 2,90 € – Entscheidung Johannes
+        "price": "1,90 €",
         "checkout": "",       # Lemon-Squeezy-Link, erst nach Freischaltung des Stores
     },
 ]
