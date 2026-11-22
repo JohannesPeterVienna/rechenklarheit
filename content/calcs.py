@@ -115,10 +115,10 @@ CALCS = [
 "teaser": "Mehrere Rabatte und Skonto hintereinander richtig verrechnen.",
 "title": "Rabatt-Rechner: mehrere Rabatte und Skonto richtig rechnen",
 "h1": "Rabatt-Rechner",
-"lead": "Was kostet es wirklich nach Aktionsrabatt, Zusatzrabatt und Skonto? Der Rechner zeigt Endpreis, Ersparnis und den tatsächlichen Gesamtrabatt.",
+"lead": "Was steht nach Prozentabzügen, Gutschein und Versand an der Kasse? Vergleiche zwei Warenkörbe und sieh, auf welchen Betrag jeder Abzug wirkt.",
 "description": "Rabatt berechnen: Endpreis und echte Gesamtersparnis bei mehreren Rabatten hintereinander und Skonto – mit Rechenweg.",
-"formula": "Endpreis = Preis × (1 − r₁) × (1 − r₂)",
-"form": form("rabatt", inp("price", "Preis (€)", "200") + inp("r1", "1. Rabatt (%)", "20") + inp("r2", "2. Rabatt (%)", "10") + inp("skonto", "Skonto (%)", "")),
+"formula": "Zahlbetrag = Warenwert nach Abzügen + Versand",
+"form": form("rabatt", inp("price", "Preis (€)", "200") + inp("r1", "1. Rabatt (%)", "20") + inp("r2", "2. Rabatt (%)", "10") + inp("skonto", "Skonto (%)", "") + inp("gutschein", "Gutschein nach allen Prozentabzügen (€)", "") + inp("versand", "Versand danach (€)", "")),
 "body": f"""
 <h2>Warum 20 % + 10 % nicht 30 % sind</h2>
 <p>Jeder weitere Rabatt wird vom bereits reduzierten Preis abgezogen. Bei 200 € mit 20 % und danach 10 % zahlst du 200 × 0,8 × 0,9 = {eur(_r)}. Das sind {de((1-_r/200)*100)} % Ersparnis, nicht 30 %. Bei 100 € sind es entsprechend 100 € × 0,8 × 0,9 = 72 €.</p>

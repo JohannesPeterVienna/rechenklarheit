@@ -50,10 +50,21 @@
 
   C.rabatt = f => {
     const p = val(f, "price"); const r1 = opt(f, "r1"), r2 = opt(f, "r2"), sk = opt(f, "skonto");
-    if (!Number.isFinite(p)) return bad("Bitte den Preis eingeben.");
+    if (!(p > 0) || !Number.isFinite(p)) return bad("Bitte einen Ausgangspreis größer als null eingeben.");
+    const voucher = opt(f, "gutschein"), shipping = opt(f, "versand");
+    if (![voucher, shipping].every(v => Number.isFinite(v) && v >= 0)) return bad("Gutschein und Versand müssen positive Beträge oder null sein.");
+    if ([r1, r2, sk].some(r => r < 0 || r > 100)) return bad("Prozentabzüge müssen zwischen 0 und 100 liegen.");
     if (![r1, r2, sk].every(Number.isFinite)) return bad("Rabatte und Skonto müssen Zahlen sein (leer = kein Rabatt).");
     let x = p; const st = [line(`Ausgangspreis: ${eur(p)}`)];
     for (const [r, n] of [[r1, "1. Rabatt"], [r2, "2. Rabatt"], [sk, "Skonto"]]) { if (!r) continue; const nx = x * (1 - r / 100); st.push(line(`${n} ${pc(r)}: ${eur(x)} × ${nf(1 - r / 100, 4)} = ${eur(nx)}`)); x = nx; }
+    if (voucher || shipping) {
+      const used = Math.min(x, voucher);
+      const payable = x - used + shipping;
+      st.push(line(`Einlösbarer Gutschein: ${eur(used)} von ${eur(voucher)}. Warenwert danach: ${eur(x - used)}.`));
+      st.push(line(`Zahlbetrag mit Versand: ${eur(x - used)} + ${eur(shipping)} = <mark>${eur(payable)}</mark>`));
+      return { result: eur(payable), label: "Zahlbetrag einschließlich Versand", steps: st,
+        k: [["Warenwert nach Gutschein", x - used, "eur"], ["Versand", shipping, "eur"], ["Zahlbetrag", payable, "eur"]] };
+    }
     const tot = (1 - x / p) * 100;
     st.push(line(`Endpreis: <mark>${eur(x)}</mark>`));
     st.push(line(`Gesamtersparnis: ${eur(p - x)} = <b>${pc(tot)}</b>${(r1 && r2) ? ` – nicht ${pc(r1 + r2 + sk)}, weil jeder Rabatt auf den schon reduzierten Preis wirkt` : ""}`));

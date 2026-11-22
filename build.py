@@ -91,7 +91,7 @@ def main():
     Damit lässt sich fast jede Alltagsfrage lösen – vom Rabatt im Geschäft über die Mehrwertsteuer auf der Rechnung bis zur Gehaltserhöhung.</p>
     <p>Die zwei häufigsten Stolperfallen: der falsche <a href="/grundwert-richtig-waehlen.html">Grundwert</a> und die Verwechslung von
     <a href="/prozent-oder-prozentpunkte.html">Prozent und Prozentpunkten</a>. Beide erklären wir mit Beispielen.</p>"""
-    write("index.html", "home.html", title="Rechenklarheit: Rechner mit Rechenweg für Prozent, MwSt. und Zinsen",
+    write("index.html", "home.html", mod="2026-11-22", title="Rechenklarheit: Rechner mit Rechenweg für Prozent, MwSt. und Zinsen",
           description="Kostenlose Online-Rechner mit Rechenweg: Prozentrechner, Mehrwertsteuer für Österreich und Deutschland, Rabatt, Zinseszins, Kredit, Dreisatz, Brüche, Einheiten.",
           hero_form=mit_beispielen(PERCENT_FORM, "percent"), intro=intro, why=home_why(n_tests), method=home_method(n_tests), publisher=HOME_PUBLISHER,
           articles=ARTICLES, priority=1.0, active="/",
@@ -107,7 +107,8 @@ def main():
         write(c["slug"] + ".html", "calc.html", title=t, description=c["description"], h1=c["h1"],
               lead=c["lead"], formula=c.get("formula"), form=c["form"], body=c["body"], slug=c["slug"], crumbs=crumbs,
               related=[BYSLUG[s] for s in c.get("related", []) if s in BYSLUG], jsonld=ld, priority=0.9,
-              checked=CHANGED if c["slug"] in NEU_SLUGS else CHECKED, changed=None if c["slug"] in NEU_SLUGS else CHANGED)
+              checked=CHANGED if c["slug"] in NEU_SLUGS else CHECKED, changed="22. November 2026" if c["slug"] == "rabatt-rechner" else (None if c["slug"] in NEU_SLUGS else CHANGED),
+              mod="2026-11-22" if c["slug"] == "rabatt-rechner" else CHANGED_ISO)
 
     for a in ARTICLES:
         crumbs = [("/", "Rechner"), ("/" + a["slug"] + ".html", a["title"])]
