@@ -144,10 +144,27 @@ def main():
           h1="Über Rechenklarheit", lead="Rechner, die zeigen, wie gerechnet wird.", priority=0.3,
           body=about_body(n_tests))
     write("imprint.html", "page.html", title="Impressum | Rechenklarheit", description="Impressum von Rechenklarheit.", h1="Impressum",
-          ads=False, robots="noindex,follow", body=f"""<h2>Medieninhaber und Herausgeber</h2><p>{LEGAL_ADDR}</p>
-<h2>Unternehmensangaben</h2><p>Unternehmensgegenstand: Werbeagentur<br>UID-Nummer: ATU54682507<br>Gewerbebehörde: Magistratisches Bezirksamt für den 1. und 8. Bezirk, Wien<br>Kammerzugehörigkeit: Wirtschaftskammer Wien, Fachgruppe Werbung und Marktkommunikation<br>Berufsbezeichnung: Werbeagentur (Gewerbe, verliehen in Österreich)<br>Anwendbare Rechtsvorschriften: Gewerbeordnung, abrufbar unter <a href="https://www.ris.bka.gv.at" rel="noopener">www.ris.bka.gv.at</a></p>
-<p>Angaben nach § 5 E-Commerce-Gesetz und § 25 Mediengesetz.</p>
-<h2>Grundlegende Richtung</h2><p>Rechenklarheit ist eine unabhängige Informationsseite mit Online-Rechnern und Erklärungen zu Alltagsmathematik, Steuern und Finanzen. Die Seite finanziert sich über Werbung.</p>
+          ads=False, robots="noindex,follow", body=f"""<h2>Medieninhaber und Diensteanbieter</h2>
+<p><strong>AdStern – Agentur für digitales Marketing</strong><br>Johannes Peter<br>Seilerstätte 8<br>1010 Wien<br>Österreich</p>
+<p><a href="mailto:office@adstern.com">office@adstern.com</a></p>
+<h2>Unternehmensangaben</h2><dl><dt><strong>Unternehmensgegenstand</strong></dt><dd>Werbeagentur</dd>
+<dt><strong>UID-Nummer</strong></dt><dd>ATU54682507</dd>
+<dt><strong>GISA-Zahl</strong></dt><dd>31741743</dd>
+<dt><strong>Gewerbestandort</strong></dt><dd>Seilerstätte 8, 1010 Wien</dd>
+<dt><strong>Mitgliedschaft</strong></dt><dd>Mitglied der Fachgruppe Werbung und Marktkommunikation</dd>
+<dt><strong>Aufsichts- und Gewerbebehörde</strong></dt><dd><a href="https://www.wien.gv.at/kontakt/mba0108">Magistratisches Bezirksamt für den 1. und 8. Bezirk, Wien</a></dd>
+<dt><strong>Gewerberechtliche Vorschrift</strong></dt><dd><a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10007517">Gewerbeordnung 1994 (RIS)</a></dd></dl>
+<h2>Grundlegende Blattlinie gemäß § 25 Mediengesetz</h2><p>Rechenklarheit erklärt Alltagsmathematik mit interaktiven Rechnern und nachvollziehbaren Rechenwegen, etwa für Prozente, Zinsen und Einheiten.</p>
+<h2>Kontaktformular</h2>
+<form action="https://www.viennabyalocal.com/kontakt.php" method="post" accept-charset="UTF-8" aria-label="Kontaktformular" style="display:grid;gap:.85rem;max-width:34rem">
+ <input type="hidden" name="site" value="rechenklarheit.de"><input type="hidden" name="language" value="de">
+ <div hidden aria-hidden="true"><label>Website URL <input name="company_url" tabindex="-1" autocomplete="off"></label></div>
+ <label style="display:grid;gap:.25rem">Name (optional)<input name="sender_name" autocomplete="name" type="text" maxlength="120" style="font:inherit;width:100%;box-sizing:border-box;padding:.55em"></label>
+ <label style="display:grid;gap:.25rem">Deine E-Mail-Adresse (Pflichtfeld)<input name="email" autocomplete="email" type="email" required maxlength="254" style="font:inherit;width:100%;box-sizing:border-box;padding:.55em"></label>
+ <label style="display:grid;gap:.25rem">Deine Nachricht (Pflichtfeld)<textarea name="message" rows="5" required maxlength="6000" style="font:inherit;width:100%;box-sizing:border-box;padding:.55em"></textarea></label>
+ <p>AdStern verwendet deine Angaben zur Bearbeitung deiner Anfrage. <a href="/privacy.html">Datenschutzerklärung</a></p>
+ <button type="submit" style="justify-self:start;padding:.65em 1.2em;font:inherit">Nachricht senden</button>
+</form>
 <h2>Haftung</h2><p>Alle Rechner und Angaben wurden sorgfältig erstellt, erfolgen aber ohne Gewähr. Sie ersetzen keine Steuer-, Rechts- oder Finanzberatung.</p>""")
     body = (ROOT / "content" / "privacy_body.html").read_text(encoding="utf-8")
     body = body.replace("Kalender, Planer und Rechner arbeiten", "Alle Rechner arbeiten").replace(
