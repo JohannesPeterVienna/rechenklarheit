@@ -48,7 +48,7 @@ if(navigator.globalPrivacyControl===true){(window.adsbygoogle=window.adsbygoogle
 <main id="inhalt">
 {% block main %}{% endblock %}
 {% if ads %}<div class="wrap"><div class="ad ad--superbanner" data-ad="superbanner" role="complementary" aria-label="Werbung"></div><div class="ad ad--mbanner" data-ad="mbanner" role="complementary" aria-label="Werbung"></div></div>{% endif %}
-</main>
+{% if path in ['/', '/prozentrechner.html', '/mehrwertsteuer-rechner.html'] %}<section class="wrap" data-print-card="rechenklarheit"><h2>Die Rechenwege für unterwegs</h2><p>Von Prozenten bis Zinsen. Auf fünf PDF-Seiten stehen 17 Formeln mit Rechenbeispielen zum Nachschlagen.</p><p><small>PDF · Einmaliger Downloadpreis inkl. USt. Nur mit österreichischer Rechnungsadresse.</small></p><p><a class="btn" href="https://www.adstern.com/druck.php?produkt=formeln&amp;lang=de">Formelsammlung Alltagsmathematik · 1,90 €</a></p></section>{% endif %}</main>
 <footer class="foot"><div class="wrap">
   <div>Rechenklarheit – Rechner mit Rechenweg für Alltag, Schule und Finanzen. Alle Ergebnisse ohne Gewähr; Stand {{ updated }}.</div>
   <nav aria-label="Rechtliches"><a href="/about.html">Über uns</a><a href="/imprint.html">Impressum</a><a href="/privacy.html">Datenschutz</a>{% if shop_live %}<a href="/shop.html">Shop</a>{% endif %}<button class="linkbtn" type="button" data-privacy-settings>Datenschutz-Einstellungen</button></nav>
