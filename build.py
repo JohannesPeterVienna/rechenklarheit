@@ -145,7 +145,7 @@ def main():
           body=about_body(n_tests))
     write("imprint.html", "page.html", title="Impressum | Rechenklarheit", description="Impressum von Rechenklarheit.", h1="Impressum",
           ads=False, robots="noindex,follow", body=f"""<h2>Medieninhaber und Diensteanbieter</h2>
-<p><strong>AdStern – Agentur für digitales Marketing</strong><br>Johannes Peter<br>Seilerstätte 8<br>1010 Wien<br>Österreich</p>
+<p><strong>AdStern – Strategie. Kreation. Digitale Ideen.</strong><br>Johannes Peter<br>Seilerstätte 8<br>1010 Wien<br>Österreich</p>
 <p><a href="mailto:office@adstern.com">office@adstern.com</a></p>
 <h2>Unternehmensangaben</h2><dl><dt><strong>Unternehmensgegenstand</strong></dt><dd>Werbeagentur</dd>
 <dt><strong>UID-Nummer</strong></dt><dd>ATU54682507</dd>
